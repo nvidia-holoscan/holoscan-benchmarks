@@ -55,9 +55,10 @@ The principal security boundaries are:
   JSONL records and legacy flow logs.
 - With `--monitor_gpu`, `benchmark.py` samples physical GPU utilization through
   the optional `nvitop` package and NVML.
-- GitHub Actions checks source syntax, installs the analysis requirements, and
-  runs collection and analysis tests. Checkout uses `persist-credentials: false`
-  with `contents: read`. CI does not qualify GPU workloads or performance.
+- GitHub Actions checks source syntax without installing analysis requirements
+  or running flow collection and analysis tests. Checkout uses
+  `persist-credentials: false` with `contents: read`. CI does not qualify GPU
+  workloads or performance.
 
 ### Threat Model
 
@@ -84,7 +85,7 @@ The principal security boundaries are:
   application under test or to dependency installation.
 - Secrets are supplied by the deployment environment and are not committed to
   this repository. CI does not persist checkout credentials.
-- Third-party packages are installed by the operator or CI and are not vendored
+- Third-party packages are installed by the operator and are not vendored
   in this source tree.
 
 ## Dependency and Distribution Security
