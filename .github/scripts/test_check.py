@@ -3,6 +3,7 @@
 
 """Black-box regressions for the dependency-free syntax checker."""
 
+import os
 import shutil
 import subprocess
 import sys
@@ -23,7 +24,7 @@ class SyntaxCheckerTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name)
+        self.root = Path(temporary.name).resolve()
         self.checker = self.root / ".github/scripts/check.py"
         self.checker.parent.mkdir(parents=True)
         shutil.copyfile(Path(__file__).with_name("check.py"), self.checker)
@@ -49,6 +50,7 @@ class SyntaxCheckerTests(unittest.TestCase):
         return subprocess.run(
             [sys.executable, "-I", "-S", str(self.checker), *args],
             cwd=self.root,
+            env={**os.environ, "LC_ALL": "C"},
             text=True,
             capture_output=True,
         )
