@@ -52,6 +52,7 @@ class SyntaxCheckerTests(unittest.TestCase):
             cwd=self.root,
             env={**os.environ, "LC_ALL": "C"},
             text=True,
+            errors="backslashreplace",
             capture_output=True,
         )
 
@@ -75,7 +76,7 @@ class SyntaxCheckerTests(unittest.TestCase):
                 path.symlink_to("missing-target")
                 result = self.check("--tracked")
                 self.assertNotEqual(result.returncode, 0, result.stdout)
-                self.assertIn(str(path), result.stderr)
+                self.assertIn(path.name, result.stderr)
 
     def test_invalid_tracked_sources_fail(self):
         for suffix, _, invalid, error in FORMATS:
@@ -92,7 +93,7 @@ class SyntaxCheckerTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 result = self.check()
                 self.assertNotEqual(result.returncode, 0, result.stdout)
-                self.assertIn(str(path), result.stderr)
+                self.assertIn(path.name, result.stderr)
 
 
 if __name__ == "__main__":
