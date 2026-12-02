@@ -25,3 +25,5 @@ jobs:
           python-version: "3.12"
       - name: Check Python, JSON, and shell syntax
         run: python .github/scripts/check.py
+      - name: Test source syntax checker
+        run: python .github/scripts/test_check.py

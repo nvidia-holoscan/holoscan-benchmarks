@@ -33,7 +33,7 @@ def source_files(suffix):
         return sorted(
             path
             for path in tracked_paths
-            if path.suffix == suffix and os.path.lexists(path)
+            if path.name.endswith(suffix) and os.path.lexists(path)
         )
     return [
         path
