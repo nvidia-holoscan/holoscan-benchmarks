@@ -29,7 +29,12 @@ if args.tracked:
 
 def source_files(suffix):
     if tracked_paths is not None:
-        return sorted(path for path in tracked_paths if path.suffix == suffix)
+        # Keep broken symlinks so validation still reports their missing targets.
+        return sorted(
+            path
+            for path in tracked_paths
+            if path.suffix == suffix and os.path.lexists(path)
+        )
     return [
         path
         for directory in SOURCE_DIRS
