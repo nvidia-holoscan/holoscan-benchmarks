@@ -3,7 +3,7 @@ repos:
     hooks:
       - id: check-source-syntax
         name: Check Python, JSON, and shell syntax
-        entry: python .github/scripts/check.py
+        entry: python .github/scripts/check.py --tracked
         language: python
         pass_filenames: false
         always_run: true
