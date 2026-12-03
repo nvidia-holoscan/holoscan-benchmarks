@@ -57,6 +57,12 @@ For behavior changes, add focused coverage to the relevant tests. Flow-log
 parser tests live in `benchmark_tools/flow_benchmarking/tests/` and run without
 the Holoscan SDK or a GPU.
 
+For changes to repository checks, run their dependency-free regressions:
+
+```bash
+python3 .github/scripts/test_check.py -v
+```
+
 ## Validate and submit
 
 From the repository root with Python 3.10+ and Bash:
